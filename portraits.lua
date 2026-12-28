@@ -1,6 +1,6 @@
 local _, ns = ...
 
-local mark
+local aura, mark
 
 local function UpdateMark()
     if not mark then return end
@@ -16,25 +16,26 @@ eventFrame:RegisterEvent("PLAYER_LOGIN")
 eventFrame:RegisterEvent("PLAYER_TARGET_CHANGED")
 eventFrame:SetScript("OnEvent", function(self, event)
     if event == "PLAYER_LOGIN" then
-        -- Аура вокруг портрета игрока
+        local class = select(2, UnitClass("player"))
+        local tex = ns.GetAuraTexture(class)
+
+        -- Аура вокруг портрета игрока: привязана к портрету,
+        -- поэтому едет вместе с рамкой при перемещении интерфейса
         if PlayerFrame and PlayerPortrait then
-            local aura = PlayerFrame:CreateTexture(nil, "BACKGROUND")
-            aura:SetTexture("Interface\\Buttons\\WHITE8X8")
+            aura = PlayerPortrait:CreateTexture(nil, "BACKGROUND")
+            aura:SetTexture(tex)
             aura:SetBlendMode("ADD")
-            local r, g, b = ns.GetAuraColor(select(2, UnitClass("player")))
-            aura:SetVertexColor(r, g, b)
-            aura:SetAlpha(0.5)
-            aura:SetPoint("TOPLEFT", PlayerPortrait, "TOPLEFT", -5, 5)
-            aura:SetPoint("BOTTOMRIGHT", PlayerPortrait, "BOTTOMRIGHT", 5, -5)
+            aura:SetPoint("TOPLEFT", PlayerPortrait, "TOPLEFT", -14, 14)
+            aura:SetPoint("BOTTOMRIGHT", PlayerPortrait, "BOTTOMRIGHT", 14, -14)
         end
 
-        -- Красная метка у цели
-        if TargetFrame then
-            mark = TargetFrame:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
-            mark:SetText("!")
-            mark:SetTextColor(1, 0.25, 0.25)
-            local anchor = TargetFramePortrait or TargetFrame
-            mark:SetPoint("BOTTOMLEFT", anchor, "TOPLEFT", 2, 2)
+        -- Рамка-метка вокруг портрета цели
+        if TargetFrame and TargetFramePortrait then
+            mark = TargetFramePortrait:CreateTexture(nil, "BACKGROUND")
+            mark:SetTexture(ns.TEX .. "target_ring")
+            mark:SetBlendMode("ADD")
+            mark:SetPoint("TOPLEFT", TargetFramePortrait, "TOPLEFT", -10, 10)
+            mark:SetPoint("BOTTOMRIGHT", TargetFramePortrait, "BOTTOMRIGHT", 10, -10)
             mark:Hide()
         end
 
@@ -43,4 +44,5 @@ eventFrame:SetScript("OnEvent", function(self, event)
         UpdateMark()
     end
 end)
+
 
