@@ -20,9 +20,8 @@ eventFrame:SetScript("OnEvent", function(self, event)
         local tex = ns.GetAuraTexture(class)
 
         -- Аура вокруг портрета игрока.
-        -- ВАЖНО: PlayerPortrait — это Texture, а не Frame,
-        -- поэтому CreateTexture вызываем у рамки PlayerFrame,
-        -- а привязываем к портрету
+        -- PlayerPortrait — это Texture, а не Frame, поэтому
+        -- CreateTexture вызываем у PlayerFrame, а привязываем к портрету
         if PlayerFrame and PlayerPortrait then
             aura = PlayerFrame:CreateTexture(nil, "OVERLAY")
             aura:SetTexture(tex)
@@ -46,6 +45,7 @@ eventFrame:SetScript("OnEvent", function(self, event)
         UpdateMark()
     end
 end)
+
 
 
 
