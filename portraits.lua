@@ -29,6 +29,8 @@ eventFrame:SetScript("OnEvent", function(self, event)
             aura = overlay:CreateTexture(nil, "OVERLAY")
             aura:SetTexture(ringFile)
             aura:SetBlendMode("BLEND")
+            -- Зеркалим горизонталь: вырез под окошко уровня переезжает влево
+            aura:SetTexCoord(1, 0, 0, 1)
             aura:SetPoint("TOPLEFT", PlayerPortrait, "TOPLEFT", -16, 16)
             aura:SetPoint("BOTTOMRIGHT", PlayerPortrait, "BOTTOMRIGHT", 16, -16)
         end
