@@ -19,19 +19,21 @@ eventFrame:SetScript("OnEvent", function(self, event)
         local class = select(2, UnitClass("player"))
         local tex = ns.GetAuraTexture(class)
 
-        -- Аура вокруг портрета игрока: привязана к портрету,
-        -- поэтому едет вместе с рамкой при перемещении интерфейса
+        -- Аура вокруг портрета игрока.
+        -- ВАЖНО: PlayerPortrait — это Texture, а не Frame,
+        -- поэтому CreateTexture вызываем у рамки PlayerFrame,
+        -- а привязываем к портрету
         if PlayerFrame and PlayerPortrait then
-            aura = PlayerPortrait:CreateTexture(nil, "BACKGROUND")
+            aura = PlayerFrame:CreateTexture(nil, "OVERLAY")
             aura:SetTexture(tex)
             aura:SetBlendMode("ADD")
             aura:SetPoint("TOPLEFT", PlayerPortrait, "TOPLEFT", -14, 14)
             aura:SetPoint("BOTTOMRIGHT", PlayerPortrait, "BOTTOMRIGHT", 14, -14)
         end
 
-        -- Рамка-метка вокруг портрета цели
+        -- Рамка-метка вокруг портрета цели — то же самое
         if TargetFrame and TargetFramePortrait then
-            mark = TargetFramePortrait:CreateTexture(nil, "BACKGROUND")
+            mark = TargetFrame:CreateTexture(nil, "OVERLAY")
             mark:SetTexture(ns.TEX .. "target_ring")
             mark:SetBlendMode("ADD")
             mark:SetPoint("TOPLEFT", TargetFramePortrait, "TOPLEFT", -10, 10)
@@ -44,5 +46,6 @@ eventFrame:SetScript("OnEvent", function(self, event)
         UpdateMark()
     end
 end)
+
 
 
