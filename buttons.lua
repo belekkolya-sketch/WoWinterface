@@ -1,53 +1,47 @@
 local _, ns = ...
 
--- Свечение под кнопками: текстура ауры класса, разгорается при наведении
-local buttons = {}
-local glows = {}
+local class = select(2, UnitClass("player"))
+local glowTexture = ns.GetAuraTexture(class)
 
-local function AddButton(button)
-    if not button or glows[button] then return end
+-- Вешаем свечение на кнопку: яркость плавно нарастает при наведении
+local function CreateGlow(button)
+    if button._wowifaceGlow then return end
 
     local glow = button:CreateTexture(nil, "OVERLAY")
-    glow:SetTexture(ns.GetAuraTexture(select(2, UnitClass("player"))))
+    glow:SetTexture(glowTexture)
     glow:SetBlendMode("ADD")
-    glow:SetPoint("TOPLEFT", button, "TOPLEFT", -9, 9)
-    glow:SetPoint("BOTTOMRIGHT", button, "BOTTOMRIGHT", 9, -9)
+    glow:SetPoint("TOPLEFT", button, "TOPLEFT", -6, 6)
+    glow:SetPoint("BOTTOMRIGHT", button, "BOTTOMRIGHT", 6, -6)
     glow:SetAlpha(0)
-    glow:Show()
 
-    glows[button] = glow
-    table.insert(buttons, button)
-end
+    button._wowifaceGlow = glow
+    button._glowTarget = 0
 
-local function CreateAllButtonGlows()
-    for i = 1, 120 do AddButton(_G["ActionButton" .. i]) end
-    for i = 1, 10 do AddButton(_G["ShapeshiftButton" .. i]) end
-    for i = 1, 10 do AddButton(_G["PetActionButton" .. i]) end
-    print("|cff9d5cffWoWinterface|r подсвечено кнопок: " .. #buttons)
-end
-
-local updater = CreateFrame("Frame")
-updater:SetScript("OnUpdate", function(self, elapsed)
-    for i = 1, #buttons do
-        local button = buttons[i]
-        local glow = glows[button]
-        if glow and glow:IsShown() then
-            local target = 0
-            if button:IsVisible() and button:IsMouseOver() then
-                target = 1
-            end
-            local alpha = glow:GetAlpha()
-            alpha = alpha + (target - alpha) * math.min(elapsed * 8, 1)
-            glow:SetAlpha(alpha)
+    button:HookScript("OnEnter", function(b) b._glowTarget = 1 end)
+    button:HookScript("OnLeave", function(b) b._glowTarget = 0 end)
+    button:HookScript("OnUpdate", function(b, elapsed)
+        local g = b._wowifaceGlow
+        if not g then return end
+        local cur = g:GetAlpha()
+        local target = b._glowTarget
+        local step = elapsed * 4 -- скорость разгорания/затухания
+        if cur < target then
+            g:SetAlpha(math.min(cur + step, target))
+        elseif cur > target then
+            g:SetAlpha(math.max(cur - step, target))
         end
-    end
-end)
+    end)
+end
 
-local eventFrame = CreateFrame("Frame")
-eventFrame:RegisterEvent("PLAYER_LOGIN")
-eventFrame:SetScript("OnEvent", function(self, event)
-    if event == "PLAYER_LOGIN" then
-        CreateAllButtonGlows()
-    end
-end)
+-- Основная панель действий
+for i = 1, 120 do
+    local btn = _G["ActionButton" .. i]
+    if btn then CreateGlow(btn) end
+end
+
+-- Бонусная панель (например, дляvehicles и особых форм)
+for i = 1, 12 do
+    local btn = _G["BonusActionButton" .. i]
+    if btn then CreateGlow(btn) end
+end
 
