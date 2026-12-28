@@ -1,0 +1,11 @@
+## Interface: 30300
+## Title: WoWinterface
+## Notes: Классовые ауры вокруг кнопок и портретов
+## Author: belekkolya-sketch
+## Version: 0.1
+
+core.lua
+classes.lua
+portraits.lua
+buttons.lua
+
