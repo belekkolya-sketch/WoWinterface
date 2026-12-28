@@ -1,9 +1,11 @@
 ## Interface: 30300
 ## Title: WoWinterface
-## Notes: Классовые ауры для кнопок, портретов и метки цели
-core.lua
+## Version: 0.7
+## Notes: Кольца портретов и свечение кнопок по классу
+
 classes.lua
 portraits.lua
 buttons.lua
+
 
 
