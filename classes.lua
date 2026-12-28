@@ -36,14 +36,14 @@ ns.RINGS = {
 -- Свечение для класса (если класс не определён — генерик-затычка)
 function ns.GetAuraTexture(classFile)
     local name = classFile and ns.AURAS[classFile]
-    return ns.TEX .. (name or "glow_generic")
+    return ns.TEX .. (name or "glow_generic") .. ".tga"
 end
 
 -- Кольцо для класса (если кольца нет — вернёт nil)
 function ns.GetRingTexture(classFile)
     local name = classFile and ns.RINGS[classFile]
     if not name then return nil end
-    return ns.TEX .. name
+    return ns.TEX .. name .. ".tga"
 end
 
 
