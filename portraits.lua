@@ -36,7 +36,7 @@ eventFrame:SetScript("OnEvent", function(self, event)
         -- Красная боевая метка вокруг портрета цели
         if TargetFrame and TargetFramePortrait then
             mark = overlay:CreateTexture(nil, "OVERLAY")
-            mark:SetTexture(ns.TEX .. "ring_target")
+            mark:SetTexture(ns.TEX .. "ring_target.tga")
             mark:SetBlendMode("BLEND")
             mark:SetPoint("TOPLEFT", TargetFramePortrait, "TOPLEFT", -16, 16)
             mark:SetPoint("BOTTOMRIGHT", TargetFramePortrait, "BOTTOMRIGHT", 16, -16)
