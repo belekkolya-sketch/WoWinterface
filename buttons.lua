@@ -7,7 +7,7 @@ local glows = {}
 local function AddButton(button)
     if not button or glows[button] then return end
 
-    local glow = button:CreateTexture(nil, "BACKGROUND")
+    local glow = button:CreateTexture(nil, "OVERLAY")
     glow:SetTexture(ns.GetAuraTexture(select(2, UnitClass("player"))))
     glow:SetBlendMode("ADD")
     glow:SetPoint("TOPLEFT", button, "TOPLEFT", -9, 9)
