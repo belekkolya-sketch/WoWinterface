@@ -1,5 +1,10 @@
 local _, ns = ...
 
+-- Отдельная рамка поверх всего интерфейса: непрозрачное кольцо
+-- накрывает старый ободок, а в центре и в окошке уровня оно прозрачное
+local overlay = CreateFrame("Frame", nil, UIParent)
+overlay:SetFrameStrata("TOOLTIP")
+
 local aura, mark
 
 local function UpdateMark()
@@ -17,26 +22,24 @@ eventFrame:RegisterEvent("PLAYER_TARGET_CHANGED")
 eventFrame:SetScript("OnEvent", function(self, event)
     if event == "PLAYER_LOGIN" then
         local class = select(2, UnitClass("player"))
-        local tex = ns.GetAuraTexture(class)
+        local ringFile = ns.GetRingTexture(class)
 
-        -- Аура вокруг портрета игрока.
-        -- PlayerPortrait — это Texture, а не Frame, поэтому
-        -- CreateTexture вызываем у PlayerFrame, а привязываем к портрету
-        if PlayerFrame and PlayerPortrait then
-            aura = PlayerFrame:CreateTexture(nil, "OVERLAY")
-            aura:SetTexture(tex)
-            aura:SetBlendMode("ADD")
-            aura:SetPoint("TOPLEFT", PlayerPortrait, "TOPLEFT", -14, 14)
-            aura:SetPoint("BOTTOMRIGHT", PlayerPortrait, "BOTTOMRIGHT", 14, -14)
+        -- Кольцо вокруг портрета игрока
+        if ringFile and PlayerFrame and PlayerPortrait then
+            aura = overlay:CreateTexture(nil, "OVERLAY")
+            aura:SetTexture(ringFile)
+            aura:SetBlendMode("BLEND")
+            aura:SetPoint("TOPLEFT", PlayerPortrait, "TOPLEFT", -16, 16)
+            aura:SetPoint("BOTTOMRIGHT", PlayerPortrait, "BOTTOMRIGHT", 16, -16)
         end
 
-        -- Рамка-метка вокруг портрета цели — то же самое
+        -- Красная боевая метка вокруг портрета цели
         if TargetFrame and TargetFramePortrait then
-            mark = TargetFrame:CreateTexture(nil, "OVERLAY")
-            mark:SetTexture(ns.TEX .. "target_ring")
-            mark:SetBlendMode("ADD")
-            mark:SetPoint("TOPLEFT", TargetFramePortrait, "TOPLEFT", -10, 10)
-            mark:SetPoint("BOTTOMRIGHT", TargetFramePortrait, "BOTTOMRIGHT", 10, -10)
+            mark = overlay:CreateTexture(nil, "OVERLAY")
+            mark:SetTexture(ns.TEX .. "ring_target")
+            mark:SetBlendMode("BLEND")
+            mark:SetPoint("TOPLEFT", TargetFramePortrait, "TOPLEFT", -16, 16)
+            mark:SetPoint("BOTTOMRIGHT", TargetFramePortrait, "BOTTOMRIGHT", 16, -16)
             mark:Hide()
         end
 
